@@ -97,16 +97,33 @@
 .piste-status:empty { display: none; }
 .piste-status[data-kind="error"] { color: var(--error); }
 .piste-status[data-kind="success"] { color: var(--accent); }
+.cal-banner { padding: .85rem 1.1rem; margin-bottom: 1.35rem; border: 1px solid var(--line); background: var(--surface); }
+.cal-banner strong { font-family: var(--heading-font); letter-spacing: .03em; }
+.cal-banner p { margin: .25rem 0 0; color: var(--muted); }
+.cal-banner.is-disabled { border-left: 4px solid var(--error); }
+.cal-banner.is-disabled strong { color: var(--error); }
+.withdrawal-panel { margin-top: 2.2rem; border-top: 3px solid var(--line); padding-top: 1rem; }
+.withdrawal-panel .desk-panel { margin-block: .9rem 1.2rem; }
+.withdrawal-reason { grid-column: 1/-1; }
+.withdrawal-lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.withdrawal-lanes h3 { display: flex; gap: .6rem; align-items: center; color: var(--muted); }
+.withdrawal-lanes h3 span { font-family: var(--heading-font); color: var(--accent); }
+.withdrawal-sheet { padding: .85rem .95rem; background: var(--surface); border-bottom: 1px solid var(--line); margin-bottom: .65rem; }
+.withdrawal-sheet .review-ref { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.withdrawal-sheet p { color: var(--muted); margin-block: .3rem; }
+.withdrawal-form { display: grid; grid-template-columns: 1fr auto; gap: .6rem; align-items: end; margin-top: .55rem; }
+.withdrawal-form .piste-status { grid-column: 1/-1; }
 @media (max-width: 1000px) {
   .desk-list { grid-template-columns: 1fr; }
   .touch-row { grid-template-columns: 65px minmax(0, 1fr) 108px; }
   .touch-action { font-size: .82rem; }
 }
 @media (max-width: 767px) {
-  .schedule-board, .review-lanes { grid-template-columns: 1fr; }
+  .schedule-board, .review-lanes, .withdrawal-lanes { grid-template-columns: 1fr; }
   .touch-row { grid-template-columns: 62px 1fr; }
   .touch-action { grid-column: 2; justify-items: start; }
   .touch-readings { grid-template-columns: repeat(auto-fit,minmax(90px,1fr)); }
   .piste-docket { padding: .85rem; }
   .masthead .brand span { max-width: 22ch; }
+  .withdrawal-form { grid-template-columns: 1fr; }
 }

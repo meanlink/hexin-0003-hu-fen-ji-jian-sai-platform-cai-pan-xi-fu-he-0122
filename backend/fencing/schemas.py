@@ -34,3 +34,16 @@ class ResolutionInput(BaseModel):
     @classmethod
     def trim_memo(cls, value):
         return value.strip() if isinstance(value, str) else value
+
+
+class WithdrawalInput(BaseModel):
+    reason: str = Field(min_length=4, max_length=400)
+
+    @field_validator("reason", mode="before")
+    @classmethod
+    def trim_reason(cls, value):
+        return value.strip() if isinstance(value, str) else value
+
+
+class RestorationInput(BaseModel):
+    corrected_reference_ms: int = Field(ge=-250, le=250)

@@ -59,7 +59,8 @@ def seed(db):
     ))
     if not db.one("SELECT signature FROM calibrations LIMIT 1"):
         db.execute(
-            """INSERT INTO calibrations(signature,sample_count,rmse,result) VALUES (%s,%s,%s,%s)
+            """INSERT INTO calibrations(signature,sample_count,rmse,result,status)
+            VALUES (%s,%s,%s,%s,'active')
             ON CONFLICT DO NOTHING""",
             (snapshot["signature"], snapshot["sample_count"], snapshot["rmse"], json.dumps(snapshot)),
         )

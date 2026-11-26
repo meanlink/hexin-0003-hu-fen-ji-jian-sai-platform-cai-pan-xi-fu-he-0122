@@ -60,6 +60,12 @@ def fit(rows):
     ]
     counts = Counter(s.seat_code for s in samples)
     signature = sha256(json.dumps([asdict(s) for s in samples], sort_keys=True).encode()).hexdigest()
+    # 入样指纹与入样清单一并留档：清单用于判断某条撤回基准是否进入过本校准。
+    provenance = [
+        {"bout_code": s.bout_code, "touch": s.touch, "seat_code": s.seat_code,
+         "reference_ms": s.reference_ms}
+        for s in samples
+    ]
     return {
         "signature": signature,
         "sample_count": len(samples),
@@ -71,4 +77,5 @@ def fit(rows):
             for seat, j in seat_index.items()
         ],
         "bouts": [{"bout_code": bout, "effect_ms": round(weights[j], 2)} for bout, j in bout_index.items()],
+        "samples": provenance,
     }

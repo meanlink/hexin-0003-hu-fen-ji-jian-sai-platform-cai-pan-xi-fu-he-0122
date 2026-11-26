@@ -16,3 +16,11 @@ export const resolveCase = (bout, touch, values) => api(`/bouts/${encodeURICompo
   method: "PUT", body: values,
 });
 export const startCalibration = () => api("/calibration", {method: "POST"});
+export const withdrawReference = (code, touch, reason) => api(
+  `/bouts/${encodeURIComponent(code)}/references/${encodeURIComponent(touch)}/withdrawal`,
+  {method: "POST", body: {reason}},
+);
+export const restoreReference = (code, touch, corrected_reference_ms) => api(
+  `/bouts/${encodeURIComponent(code)}/references/${encodeURIComponent(touch)}/correction`,
+  {method: "PUT", body: {corrected_reference_ms}},
+);

@@ -6,7 +6,14 @@ from infra.queue import enqueue
 
 from fencing import bouts, calibration, calls, reviews
 from fencing.demo import seed
-from fencing.schemas import AssignmentInput, BoutInput, CallInput, ResolutionInput
+from fencing.schemas import (
+    AssignmentInput,
+    BoutInput,
+    CallInput,
+    ResolutionInput,
+    RestorationInput,
+    WithdrawalInput,
+)
 
 router = APIRouter()
 JOBS = {"piste-calibrate": calibration.compute}
@@ -78,7 +85,7 @@ def lock_ledger(code: str):
 @router.get("/calibration", dependencies=[read])
 def get_calibration():
     with tx() as db:
-        return calibration.latest(db)
+        return calibration.desk(db)
 
 
 @router.post("/calibration", status_code=202, dependencies=[write])
@@ -86,3 +93,17 @@ def compute_calibration():
     with tx() as db:
         calibration.validate_ready(db)
     return {"job_id": enqueue("piste-calibrate", {})}
+
+
+@router.post("/bouts/{code}/references/{touch}/withdrawal", status_code=201, dependencies=[manager])
+def withdraw_reference(code: str, values: WithdrawalInput, touch: int = Path(ge=1, le=30),
+                       user=Depends(access("admin"))):
+    with tx() as db:
+        return calibration.withdraw_reference(db, code, touch, values.reason, user["email"])
+
+
+@router.put("/bouts/{code}/references/{touch}/correction", dependencies=[manager])
+def restore_reference(code: str, values: RestorationInput, touch: int = Path(ge=1, le=30),
+                      user=Depends(access("admin"))):
+    with tx() as db:
+        return calibration.restore_reference(db, code, touch, values.corrected_reference_ms, user["email"])
